@@ -1,0 +1,9 @@
+# Optional: Deploy via Render Blueprint (New → Blueprint → connect repo), or skip and use Dashboard only.
+services:
+  - type: web
+    name: missed-call-notifier
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn webhook:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /
